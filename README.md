@@ -233,47 +233,7 @@ In the Streamlit **Documents** tab:
 2. Click **Upload selected files**; each accepted file receives a `document_id` and `uploaded` status.
 3. Expand an uploaded document and click **Ingest**. Its text is cleaned, chunked, embedded, and stored in ChromaDB; status becomes `completed` if successful.
 4. Open the **Chat** tab. Ask a question and expand its citation(s) to see the document name, page (for PDF), and excerpt.
-5. To remove an API-managed document, select its deletion confirmation and click **Delete document**. Its vectors are deleted using the `document_id` metadata filter.
 
-Alternatively, call the REST API:
-
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/` | Health response |
-| `POST` | `/chat` | Answer a question with citations |
-| `POST` | `/documents/upload` | Upload one or more PDF/DOCX files (multipart field: `files`) |
-| `POST` | `/documents/ingest?document_id=<ID>` | Ingest registered upload |
-| `GET` | `/documents` | List registered uploads and statuses |
-| `GET` | `/documents/{document_id}` | Get one upload record |
-| `DELETE` | `/documents/{document_id}` | Delete an uploaded document and its tagged vectors |
-
-Example PowerShell calls (**FastAPI must be running**):
-
-```powershell
-# Upload an actual PDF from your project folder
-curl.exe -X POST "http://127.0.0.1:8000/documents/upload" `
-    -F "files=@data/documents/leave_policy.pdf"
-
-# Show registered uploads
-curl.exe "http://127.0.0.1:8000/documents"
-
-# Replace with document_id returned by upload
-curl.exe -X POST "http://127.0.0.1:8000/documents/ingest?document_id=YOUR_DOCUMENT_ID"
-```
-
-Use PowerShell's `Invoke-RestMethod` for JSON requests (more reliable on Windows than manually escaping `curl.exe` JSON):
-
-```powershell
-$body = @{
-    question = "How many annual leave days do employees receive?"
-    session_id = "demo_001"
-} | ConvertTo-Json
-
-Invoke-RestMethod `
-    -Uri "http://127.0.0.1:8000/chat" `
-    -Method POST `
-    -ContentType "application/json" `
-    -Body $body | ConvertTo-Json -Depth 5
 ```
 
 Expected **shape** of a successful chat response (actual evidence depends on the indexed documents):
@@ -295,7 +255,7 @@ Expected **shape** of a successful chat response (actual evidence depends on the
 
 **Important:** The `POST /documents/ingest` endpoint currently takes `document_id` as a **query parameter**, not a JSON request body.
 
-## 12. Limitations and next steps
+## 9. Limitations and next steps
 
 This application is a **local learning project**, not an access-controlled production system. Planned work includes:
 
