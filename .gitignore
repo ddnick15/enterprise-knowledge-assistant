@@ -1,0 +1,82 @@
+
+# ==============================
+# Environment variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# ==============================
+# Python Virtual Environments
+# ==============================
+venv/
+.venv/
+env/
+ENV/
+
+# ==============================
+# Python Cache
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Vector Database
+# ==============================
+chroma_db/
+
+# ==============================
+# Local Data
+# ==============================
+data/
+
+# ==============================
+# IDE and Editor Settings
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Frontend Dependencies and Build
+# ==============================
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+
+# ==============================
+# Python Testing and Build Cache
+# ==============================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ==============================
+# Logs and Temporary Files
+# ==============================
+*.log
+logs/
+*.tmp
+*.temp
+
+# ==============================
+# Operating System Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Jupyter Notebook Cache
+# ==============================
+.ipynb_checkpoints/

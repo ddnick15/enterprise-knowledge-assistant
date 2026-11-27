@@ -1,0 +1,14 @@
+fastapi # Backend
+uvicorn[standard]
+python-multipart
+openai # AI and LLM
+tiktoken
+pymupdf # Document processing
+python-docx
+chromadb # Vector database
+streamlit # Frontend
+python-dotenv # Configuration
+pydantic-settings
+sqlalchemy # Database
+pytest # Testing
+httpx
